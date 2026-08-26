@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ParcelPilot &mdash; Support Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- ===================== LOGIN / SESSION START ===================== -->
+<div id="login-screen" class="login-screen">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="brand-mark">PP</div>
+      <div>
+        <div class="brand-name">ParcelPilot</div>
+        <div class="brand-sub">Support Console</div>
+      </div>
+    </div>
+
+    <p class="login-lede">Choose how you're signing in. This mocks authentication for the assessment &mdash; a real deploy would sit behind SSO / customer login.</p>
+
+    <div class="tabs" id="role-tabs">
+      <button class="tab active" data-role="customer">Customer</button>
+      <button class="tab" data-role="internal">ParcelPilot Staff</button>
+    </div>
+
+    <div id="customer-panel" class="role-panel">
+      <label class="field-label" for="account-select">Sign in as account</label>
+      <select id="account-select" class="select"></select>
+    </div>
+
+    <div id="internal-panel" class="role-panel hidden">
+      <label class="field-label" for="staff-role-select">Staff role</label>
+      <select id="staff-role-select" class="select">
+        <option value="internal_support">Support Agent</option>
+        <option value="internal_manager">Support Manager</option>
+      </select>
+    </div>
+
+    <button id="enter-btn" class="btn-primary">Enter console &rarr;</button>
+    <div class="login-note">Dataset snapshot: <span id="snapshot-time">2026-08-16 11:00 IST</span></div>
+  </div>
+</div>
+
+<!-- ===================== MAIN CONSOLE ===================== -->
+<div id="console" class="console hidden">
+
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand-mark small">PP</div>
+      <div class="brand-name small">ParcelPilot</div>
+    </div>
+
+    <div class="session-card">
+      <div class="session-role" id="session-role">&mdash;</div>
+      <div class="session-id" id="session-account">&mdash;</div>
+    </div>
+
+    <nav class="side-nav">
+      <button class="nav-item active" data-view="chat">Chat</button>
+      <button class="nav-item" data-view="insights" id="nav-insights">Signals</button>
+      <button class="nav-item" data-view="log" id="nav-log">Actions Log</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button id="switch-session-btn" class="btn-ghost">Switch session</button>
+    </div>
+  </aside>
+
+  <main class="main-panel">
+
+    <!-- CHAT VIEW -->
+    <section id="view-chat" class="view active">
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="chat-welcome" id="chat-welcome"></div>
+      </div>
+
+      <form id="chat-form" class="chat-input-bar">
+        <input id="chat-input" class="chat-input" type="text" autocomplete="off"
+               placeholder="Ask about an order, a policy, or a ticket&hellip;" />
+        <button type="submit" class="btn-primary send-btn">Send</button>
+      </form>
+    </section>
+
+    <!-- INSIGHTS VIEW -->
+    <section id="view-insights" class="view">
+      <div class="view-header">
+        <h2>Proactive Signals</h2>
+        <p class="view-sub">Recurring issues, SLA risk, and known-issue matches detected across current support activity.</p>
+      </div>
+      <div id="insights-body" class="insights-body"></div>
+    </section>
+
+    <!-- ACTIONS LOG VIEW -->
+    <section id="view-log" class="view">
+      <div class="view-header">
+        <h2>Executed Actions</h2>
+        <p class="view-sub">Every state-changing action taken through the agent, after user confirmation.</p>
+      </div>
+      <div id="log-body" class="log-body"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
